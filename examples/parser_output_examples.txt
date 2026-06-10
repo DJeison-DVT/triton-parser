@@ -1,0 +1,233 @@
+============================================
+  TRITON PARSER - OUTPUT EXAMPLES
+============================================
+
+============================================
+Example 1: Simple kernel (vector_addition)
+============================================
+
+========================================
+    TRITON SYNTAX ANALYZER OUTPUT
+========================================
+Archivo: vector_addition.triton
+========================================
+
+
+========================================
+         SYMBOL TABLES
+========================================
+
+--- Identifier Table (21 entries) ---
+ID     Lexeme                         First Line   Type                
+------ ------------------------------ ------------ --------------------
+1      torch                          1                                
+2      triton                         2                                
+3      language                       3                                
+4      add_kernel                     5            function            
+5      x_ptr                          5            parameter           
+6      y_ptr                          6            parameter           
+7      output_ptr                     7            parameter           
+8      n_elements                     8            parameter           
+9      BLOCK_SIZE                     9            parameter           
+10     pid                            11           variable            
+11     program_id                     11                               
+12     axis                           11                               
+13     block_start                    12           variable            
+14     offsets                        13           variable            
+15     arange                         13                               
+16     mask                           14           variable            
+17     x                              15           variable            
+18     load                           15                               
+19     y                              16           variable            
+20     output                         17           variable            
+21     store                          18                               
+
+--- Integer Constants Table (1 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+1      0                              11        
+
+--- Float Constants Table (0 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+
+--- String Constants Table (0 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+
+========================================
+El programa es sintacticamente correcto.
+========================================
+
+============================================
+Example 2: For-loop kernel (var_len_copy)
+============================================
+
+========================================
+    TRITON SYNTAX ANALYZER OUTPUT
+========================================
+Archivo: var_len_copy.triton
+========================================
+
+
+========================================
+         SYMBOL TABLES
+========================================
+
+--- Identifier Table (23 entries) ---
+ID     Lexeme                         First Line   Type                
+------ ------------------------------ ------------ --------------------
+1      triton                         1                                
+2      language                       2                                
+3      torch                          3                                
+4      var_len_copy_kernel_triton     5            function            
+5      old_a_start                    5            parameter           
+6      old_a_len                      5            parameter           
+7      old_a_location                 5            parameter           
+8      new_a_start                    5            parameter           
+9      new_a_location                 5            parameter           
+10     BLOCK_SIZE                     6            parameter           
+11     a_id                           7            variable            
+12     program_id                     7                                
+13     length                         8            variable            
+14     load                           8                                
+15     old_start                      9            variable            
+16     new_start                      10           variable            
+17     old_offset                     11           variable            
+18     arange                         11                               
+19     new_offset                     12           variable            
+20     i                              13           loop_var            
+21     v                              14           variable            
+22     mask                           14                               
+23     store                          15                               
+
+--- Integer Constants Table (1 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+1      0                              7         
+
+--- Float Constants Table (0 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+
+--- String Constants Table (0 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+
+========================================
+El programa es sintacticamente correcto.
+========================================
+
+============================================
+Example 3: Complex kernel (diag_ssm)
+============================================
+
+========================================
+    TRITON SYNTAX ANALYZER OUTPUT
+========================================
+Archivo: diag_ssm_triton.triton
+========================================
+
+
+========================================
+         SYMBOL TABLES
+========================================
+
+--- Identifier Table (25 entries) ---
+ID     Lexeme                         First Line   Type                
+------ ------------------------------ ------------ --------------------
+1      torch                          1                                
+2      triton                         2                                
+3      language                       3                                
+4      diag_ssm_forward_kernel        5            function            
+5      s_ptr                          5            parameter           
+6      x_ptr                          5            parameter           
+7      lambda_ptr                     5            parameter           
+8      y_ptr                          5            parameter           
+9      length                         5            parameter           
+10     batch_size                     6            parameter           
+11     dim                            6            parameter           
+12     BLOCK_SIZE                     6            parameter           
+13     col_idx                        16           variable            
+14     program_id                     16                               
+15     col_offsets                    17           variable            
+16     arange                         17                               
+17     mask                           18           variable            
+18     s                              19           variable            
+19     load                           19                               
+20     other                          19                               
+21     Lambda                         20           variable            
+22     t                              21           loop_var            
+23     offsets                        22           variable            
+24     x                              23           variable            
+25     store                          25                               
+
+--- Integer Constants Table (1 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+1      0                              16        
+
+--- Float Constants Table (0 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+
+--- String Constants Table (1 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+1      """
+    前向传播核函数（实数版本）
+
+    参数:
+        s_ptr: [batch_size, dim]
+        x_ptr: [length, batch_size, dim]
+        lambda_ptr: [dim]
+        y_ptr: [length, batch_size, dim]
+    """ 7         
+
+========================================
+El programa es sintacticamente correcto.
+========================================
+
+============================================
+Example 4: Invalid kernel (syntax errors)
+============================================
+
+>>> Error sintactico en linea 5: syntax error, unexpected NEWLINE, expecting COLON
+========================================
+    TRITON SYNTAX ANALYZER OUTPUT
+========================================
+Archivo: invalid_example.triton
+========================================
+
+
+========================================
+         SYMBOL TABLES
+========================================
+
+--- Identifier Table (6 entries) ---
+ID     Lexeme                         First Line   Type                
+------ ------------------------------ ------------ --------------------
+1      triton                         1                                
+2      language                       2                                
+3      broken_kernel                  4                                
+4      x_ptr                          4            parameter           
+5      n_elements                     4            parameter           
+6      BLOCK_SIZE                     4            parameter           
+
+--- Integer Constants Table (0 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+
+--- Float Constants Table (0 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+
+--- String Constants Table (0 entries) ---
+ID     Lexeme                         First Line
+------ ------------------------------ ----------
+
+========================================
+Se encontraron 1 error(es) sintactico(s).
+========================================
+
+============================================
