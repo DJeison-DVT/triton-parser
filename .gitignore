@@ -1,0 +1,10 @@
+y.tab.c
+y.tab.h
+lex.yy.c
+triton_parser
+*.pyc
+__pycache__/
+.pytest_cache/
+.vscode/
+tests/scripts/
+tests/tritonbench_kernels/
